@@ -673,7 +673,7 @@
 </head>
 <body>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 9.5</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 9.6</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -934,6 +934,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://rie4649.github.io/sekine-store/sekine-auth.js?v=1"></script>
+<script src="https://rie4649.github.io/iso-kanri/show-mode.js"></script>
 <script>
 /* ===== Firebase読み取り節約(通信の自動休止・再開) 2026-10 =====
    ・画面が見えていない(別タブ・最小化・スマホのスリープ)状態が30分続いたら、リアルタイム監視を止めます
@@ -1042,7 +1043,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "9.5", APP_VER_DATE = "2026年12月2日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "9.6", APP_VER_DATE = "2026年12月6日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -5458,4 +5459,39 @@ window.addEventListener("hashchange", annaiHash);
 loadExtra();
 </script>
   <div class="aned" id="anEd" hidden><div class="anhead"><b>✏️ 社内案内を直す</b><span class="note">ここでは案内は進みません。書いたものは自動で保存されます（欄から出たとき・ほかのボタンを押したとき）。みんなの画面に出ます。</span><button id="anClose">✕ とじる</button></div><div class="antabs" id="anTabs"></div><div class="anbody" id="anBody"></div></div>
+<script>
+/* ===== 版 9.6：ほかの端末と連動(ISO管理の「見せるモード」の「📡 連動」と同じしくみ) =====
+   見せる側の端末で会社案内・社員研修を進めると、見る側の端末にも同じ章・同じ場面が出る。
+   ・声は見る側だけから出す(見せる側は声を出さず、文字の長さで時間をはかって進む)
+   ・見る側は自分では先へ進まない(見せる側が進めたときだけ進む)
+   ・しくみ本体は ISO管理の show-mode.js(isoSettings/showLive に「今の場面」を書く・見る) */
+(function(){
+  function role(){ try { return window.ISOShowMode ? ISOShowMode.role() : ""; } catch(e){ return ""; } }
+  function sendSg(){ try { if (role() === "send" && !window._smApplying) ISOShowMode.sendState($("sgShow").hidden ? { sg:null } : { sg:{ list:SG.list, ci:SG.ci, si:SG.si, mode:SG.mode || "show", les:SG.les || "" } }); } catch(e){ console.warn(e); } }
+  const speak0 = sgSpeak;
+  sgSpeak = function(t, done){
+    if (role() !== "send") return speak0.apply(this, arguments);
+    const cb = $("sgSnd"), was = cb ? cb.checked : false;   // 見せる側は声を出さない
+    if (cb) cb.checked = false;
+    try { return speak0.apply(this, arguments); } finally { if (cb) cb.checked = was; }
+  };
+  const scene0 = sgScene;
+  sgScene = function(k){ const r = scene0.apply(this, arguments); sendSg(); return r; };
+  const close0 = sgClose;
+  sgClose = function(){ const r = close0.apply(this, arguments); sendSg(); return r; };
+  // 見る側：見せる側と同じ章・場面にする
+  window.smApplyState = async function(st){
+    const g = st && st.sg;
+    if (!g){ if (!$("sgShow").hidden) close0(); return; }
+    window._smApplying = true;
+    try {
+      SG.mode = g.mode || "show"; SG.les = g.les || ""; SG.play = false;
+      const same = JSON.stringify(SG.list) === JSON.stringify(g.list) && SG.ci === g.ci && (SG.scenes || []).length && !$("sgShow").hidden;
+      if (!same){ sgStop(); SG.list = g.list || []; SG.chain = false; await sgChapter(g.ci || 0); SG.play = false; }
+      if (SG.si !== g.si) scene0(g.si || 0);
+      $("sgPlay").textContent = "▶";
+    } finally { window._smApplying = false; }
+  };
+})();
+</script>
 </body>
