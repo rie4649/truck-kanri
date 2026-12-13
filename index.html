@@ -839,6 +839,21 @@
   .lxph::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,9,15,0) 35%,#06090f 98%),linear-gradient(180deg,rgba(6,9,15,.55) 0%,rgba(6,9,15,0) 22%,rgba(6,9,15,0) 62%,rgba(6,9,15,.9) 100%); }
   .lxph.bg { width:100%; } .lxph.bg img.on { opacity:.2; } .lxph.bg::after { background:radial-gradient(ellipse at 50% 45%,rgba(6,9,15,.3),#06090f 85%); }
   @keyframes lxKB { from { transform:scale(1.02); } to { transform:scale(1.1); } }
+  /* 版 10.2：時代の流れ */
+  .lxera { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } .lxera > div { border:1px solid #e2e8f0; border-radius:12px; padding:14px; animation:sgIn .5s ease-out both; }
+  .lxera small { display:block; font-size:13px; font-weight:800; color:#c2410c; letter-spacing:.2em; } .lxera b { display:block; font-size:22px; margin:2px 0 8px; } .lxera ul { margin:0; padding-left:1.1em; font-size:14px; line-height:1.7; } .lxera li.mo { list-style:none; margin-left:-1.1em; color:#64748b; }
+  .lxlead0 { margin:0 0 14px; font-size:15px; }
+  .sgshow.lux .lxlead0 { color:#cbd5e1; font-size:clamp(14px,1.4vw,17px); margin:-4px 0 26px; }
+  .sgshow.lux .lxera { position:relative; gap:0; } .sgshow.lux .lxera::before { content:""; position:absolute; left:0; right:0; top:5px; height:1px; background:linear-gradient(90deg,rgba(96,165,250,.15),#60a5fa 70%,#a78bfa); }
+  .sgshow.lux .lxera > div { border:none; border-radius:0; padding:26px 22px 0 0; position:relative; animation:lxIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sgshow.lux .lxera > div::after { content:""; position:absolute; left:0; top:0; width:11px; height:11px; border-radius:50%; background:#0b1220; border:2px solid #60a5fa; box-shadow:0 0 8px rgba(96,165,250,.6); }
+  .sgshow.lux .lxera small { color:#6ee7b7; letter-spacing:.3em; font-size:13px; } .sgshow.lux .lxera b { color:#fff; font-family:Consolas,"Courier New",monospace; font-weight:600; font-size:clamp(20px,2vw,26px); margin:4px 0 14px; }
+  .sgshow.lux .lxera ul { color:#cbd5e1; font-size:14px; padding-left:0; list-style:none; } .sgshow.lux .lxera li { padding:5px 0; border-bottom:1px solid rgba(148,163,184,.15); } .sgshow.lux .lxera li.mo { color:#64748b; border:none; margin:0; }
+  .sgshow.lux .lxera .nx b { font-family:inherit; font-weight:800; background:linear-gradient(90deg,#93c5fd,#c4b5fd); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sgshow.lux .lxera .nx::after { background:#a78bfa; border-color:#e0e7ff; box-shadow:0 0 16px #a78bfa; animation:lxPulse 2s ease-in-out infinite; }
+  @keyframes lxPulse { 50% { box-shadow:0 0 4px #a78bfa, 0 0 26px #a78bfa; } }
+  @media (max-width:799px){ .lxera, .sgshow.lux .lxera { grid-template-columns:1fr 1fr; gap:18px 10px; } .sgshow.lux .lxera::before, .sgshow.lux .lxera > div::after { display:none; } }
+
   /* 版 10.1：あゆみは年表に。許可などの説明は1行に */
   .sgshow.lux.lxcin .sgtl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px; max-height:none; overflow:visible; }
   .sgshow.lux.lxcin .sgtl > div { position:relative; display:block; border:none !important; border-left:1px solid rgba(96,165,250,.35) !important; padding:0 0 16px 22px !important; font-size:15px; color:#e2e8f0; line-height:1.6; animation:lxIn .6s cubic-bezier(.2,.8,.2,1) both; }
@@ -901,7 +916,7 @@
 <body>
 <script>/* 版 9.7：ISO管理「環境への取り組み」の中に開くとき(?embed=1)は、社内案内だけを出す */ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.1</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.2</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -1273,7 +1288,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "10.1", APP_VER_DATE = "2026年12月13日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "10.2", APP_VER_DATE = "2026年12月13日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -3794,6 +3809,7 @@ async function sgScenes(ch){ const [D, X] = await Promise.all([isoLoad(), ch ===
       const up = (o.upper || []).map(x => typeof x === "string" ? x : (x.name || "")).filter(Boolean), ds = o.depts || [];
       S.push({ say:`私たちは、${ds.map(d => d.name).join("、")}で仕事を分担しています。` + (() => { const by = pf.employeesBreakdown || {}, t = ["役員","作業員","事務員","パート"].filter(k => by[k]).map(k => k + by[k] + "名").join("、"); return t ? `従業員${F.staff}名の内訳は、${t}です。` : ""; })(), html:sgCard("🏛 組織図", `<div class="sgorg">${up.map((u, i) => `${i ? `<div class="ar">▼</div>` : ""}<div class="u" style="animation-delay:${i*.12}s">${esc(u)}</div>`).join("")}<div class="ar">▼</div><div class="ds">${ds.map((d, i) => `<div class="d" style="animation-delay:${.6 + i*.15}s"><b>${esc(d.name)}</b>${(d.items || []).map(x => `<span>・${esc(typeof x === "string" ? x : x.name || "")}</span>`).join("")}</div>`).join("")}</div></div>`) }); }
     /* 版7.5：あゆみは1ページにまとめ、取引先・所属団体のページはやめて、許可・設備・環境・表彰のページを足した */
+    if (D.h.length) S.push(sgEraScene(D.h, F));   /* 版 10.2：昭和・平成・令和、そして次の時代へ */
     if (D.h.length){ S.push({ key:"hl:history", say:"昭和49年の設立以来、天井クレーンとトラックスケールの設置、産業廃棄物の許可、ISO14001の認証と、一歩ずつ体制を整えてきました。令和には一般建設業の許可を取得し、長野県SDGs推進企業にも登録しています。", html:sgCard("📜 関根商店のあゆみ", `<div class="sgtl">${D.h.map((x, i) => `<div style="animation:sgIn .4s ${Math.min(i, 12)*.06}s ease-out both"><b>${esc(x.date || "")}</b><span>${esc(x.text || "")}</span></div>`).join("")}</div>`), btns:[["history","📜 沿革をぜんぶ見る"]] }); }
     { const foot = `<div style="text-align:right;font-size:11px;color:#64748b;margin-top:8px;">${sgYmd().replace(/-/g, ".")} 時点・台帳から自動で数えています</div>`, yN = new Date().getFullYear(), dl = c => c.length * .08;
       { const c = [], t = [];   /* 許可と契約 */
@@ -4395,6 +4411,7 @@ function lxSrc(r){ try { if (r === "INTRO") return $("trIntro").querySelector("i
   if (k === "S") return SGI[v]; if (k === "P") return (PHOTOS4.find(x => x.id === v) || {}).src; if (k === "LOT") return LOTS[v] && LOTS[v].img; } catch(e){} return null; }
 const LX_HEAD = {
   "会社概要":["1974年から、\n上田で資源をつなぐ。", ""],
+  "時代の流れ":["昭和・平成・令和、\nそして次の時代へ。", ""],
   "3つの事業":["集める・動かす・片づける。", "金属の回収、機械の移動、産業廃棄物の収集運搬までを、一社で。"],
   "重量物運搬・設備レイアウト":["工場を止めずに、\n機械を動かす。", "生産ラインの増設・移設から、精密機械の据え付けまで。移す前と後で、精度を変えずにお渡しします。", ["対応エリア","全国"]],
   "移動から廃棄まで、一社で":["移動から廃棄まで、一社で。", "窓口がひとつなので、段取りも連絡も早く済みます。"],
@@ -4420,7 +4437,7 @@ function lxCinema(){
   if (hero && himg && bd.querySelectorAll("img").length === 1){ sh.classList.add("lxhero"); hero.querySelectorAll("span").forEach(x => { if (x.textContent.trim() === "社内案内") x.textContent = "会社案内"; }); lxPhoto(himg.getAttribute("src"), "full"); return; }
   if (!card || hasImg){ lxPhoto(null); return; }
   sh.classList.add("lxcin");
-  const h2 = card.querySelector(":scope > h2"), ht = h2 ? h2.textContent.trim() : "", wide = card.querySelector(".sgorg, .sgring, .sgtbl, table, svg, .sgdis, .sgnums, .sgtl, .sgkinds, .sgsteps") || card.textContent.length > 420 || /SDGs/.test(ht);
+  const h2 = card.querySelector(":scope > h2"), ht = h2 ? h2.textContent.trim() : "", wide = card.querySelector(".lxera, .sgorg, .sgring, .sgtbl, table, svg, .sgdis, .sgnums, .sgtl, .sgkinds, .sgsteps") || card.textContent.length > 420 || /SDGs/.test(ht);
   if (h2 && !card.querySelector(".lxk")){ const H = LX_HEAD[ht], kk = document.createElement("div"); kk.className = "lxk"; kk.textContent = (H ? ht : String(SG_CH[ch] || "").replace(LUX_RX, "").trim()).replace(/（ホームページより）/g, ""); h2.before(kk); if (!H) h2.textContent = h2.textContent.replace(/（ホームページより）/g, "");
     if (H){ h2.innerHTML = esc(H[0]).replace(/\n/g, "<br>"); if (H[1]){ const p = document.createElement("p"); p.className = "lxlead"; p.textContent = H[1]; h2.after(p); }
       if (H[2]){ const b = document.createElement("div"); b.className = "lxbadge"; b.innerHTML = `<small>${esc(H[2][0])}</small><b>${esc(H[2][1])}</b>`; sh.appendChild(b); } } }
@@ -4433,6 +4450,18 @@ function lxCinema(){
   if (h2 && !LX_HEAD[ht] && !h2.querySelector("br")){ const t2 = h2.textContent, i = t2.indexOf("、"); if (i > 3 && t2.length > 13 && i < t2.length - 3) h2.innerHTML = esc(t2.slice(0, i + 1)) + "<br>" + esc(t2.slice(i + 1)); }
   if (wide){ lxPhoto(pick, true); return; }
   sh.classList.add("lxsplit"); lxPhoto(pick, false);
+}
+
+/* 版 10.2：昭和・平成・令和、そして次の時代へ(沿革から自動で年代ごとにまとめる) */
+function sgEraScene(H, F){
+  const B = { 昭和:1925, 平成:1988, 令和:2018 }, E = { 昭和:[], 平成:[], 令和:[] };
+  H.forEach(x => { const m = String(x.date || "").match(/(昭和|平成|令和)(\d+|元)年/); if (m) E[m[1]].push({ y:B[m[1]] + (m[2] === "元" ? 1 : Number(m[2])), t:String(x.text || "").replace(/（[^）]*）/g, "").trim() }); });
+  const col = (nm, L, i) => { if (!L.length) return ""; const y0 = L[0].y, y1 = L[L.length - 1].y;
+    return `<div style="animation-delay:${i * .12}s"><small>${nm}</small><b>${y0}${y1 !== y0 ? "–" + y1 : ""}</b><ul>${L.slice(0, 3).map(x => `<li>${esc(x.t)}</li>`).join("")}${L.length > 3 ? `<li class="mo">ほか ${L.length - 3} 件</li>` : ""}</ul></div>`; };
+  const cols = ["昭和","平成","令和"].map((k, i) => col(k, E[k], i)).join("");
+  const yrs = F && F.years ? F.years : (E.昭和[0] ? new Date().getFullYear() - E.昭和[0].y : "");
+  return { key:"hl:era", say:`昭和に創業し、平成、令和と、時代ごとに仕事と体制を広げてきました。そして今、現場のアプリとロボットのスタックで、次の時代のしくみづくりを進めています。`,
+    html:sgCard("時代の流れ", `<p class="lxlead0">上田で${yrs}年。時代が変わっても、資源をつなぐ仕事を続けてきました。</p><div class="lxera">${cols}<div class="nx" style="animation-delay:.4s"><small>そして、これから</small><b>近未来</b><ul><li>現場のアプリで、記録が自動で集まる</li><li>ロボットのスタックが、会社を案内する</li><li>資源の循環を、次の世代へ</li></ul></div></div>`) };
 }
 /* 版 9.8：オープニング・章の扉・数字の数え上げ(共通) */
 function lxCount(L){
