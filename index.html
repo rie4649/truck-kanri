@@ -839,6 +839,14 @@
   .lxph::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,9,15,0) 35%,#06090f 98%),linear-gradient(180deg,rgba(6,9,15,.55) 0%,rgba(6,9,15,0) 22%,rgba(6,9,15,0) 62%,rgba(6,9,15,.9) 100%); }
   .lxph.bg { width:100%; } .lxph.bg img.on { opacity:.2; } .lxph.bg::after { background:radial-gradient(ellipse at 50% 45%,rgba(6,9,15,.3),#06090f 85%); }
   @keyframes lxKB { from { transform:scale(1.02); } to { transform:scale(1.1); } }
+  /* 版 10.1：あゆみは年表に。許可などの説明は1行に */
+  .sgshow.lux.lxcin .sgtl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px; max-height:none; overflow:visible; }
+  .sgshow.lux.lxcin .sgtl > div { position:relative; display:block; border:none !important; border-left:1px solid rgba(96,165,250,.35) !important; padding:0 0 16px 22px !important; font-size:15px; color:#e2e8f0; line-height:1.6; animation:lxIn .6s cubic-bezier(.2,.8,.2,1) both; }
+  .sgshow.lux.lxcin .sgtl > div::before { content:""; position:absolute; left:-5px; top:5px; width:9px; height:9px; border-radius:50%; background:#0b1220; border:2px solid #60a5fa; box-shadow:0 0 8px rgba(96,165,250,.6); }
+  .sgshow.lux.lxcin .sgtl b { display:block; width:auto; color:#93c5fd; font-family:Consolas,"Courier New",monospace; font-size:13px; letter-spacing:.06em; }
+  .sgshow.lux.lxsplit .sgcat > div span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .sgshow.lux.lxsplit .sgcat > div span ~ span { display:none; }
+  @media (max-width:799px){ .sgshow.lux.lxcin .sgtl { grid-template-columns:1fr; } }
+
   .lxph.full { width:100%; } .lxph.full img.on { opacity:.92; } .lxph.full::after { background:linear-gradient(180deg,rgba(6,9,15,.55) 0%,rgba(6,9,15,0) 20%,rgba(6,9,15,0) 45%,rgba(6,9,15,.92) 100%); }
   .sgshow.lux.lxhero .sghero2, .sgshow.lux.lxhero .sgbang { background:none !important; box-shadow:none !important; border:none !important; width:100%; max-width:none; height:100%; min-height:60vh; display:flex; align-items:flex-end; justify-content:flex-start; padding:0 clamp(16px,4vw,60px) clamp(30px,8vh,90px); box-sizing:border-box; animation:none; }
   .sgshow.lux.lxhero .sghero2 > img, .sgshow.lux.lxhero .sgbang > img, .sgshow.lux.lxhero .sghero2::after, .sgshow.lux.lxhero .sgbang::after, .sgshow.lux.lxhero .sghero2::before, .sgshow.lux.lxhero .sgbang::before { display:none !important; }
@@ -893,7 +901,7 @@
 <body>
 <script>/* 版 9.7：ISO管理「環境への取り組み」の中に開くとき(?embed=1)は、社内案内だけを出す */ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.0</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.1</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -1265,7 +1273,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "10.0", APP_VER_DATE = "2026年12月13日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "10.1", APP_VER_DATE = "2026年12月13日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -3603,7 +3611,8 @@ let tourKind = "tour", tourOnDone = null; let tourOn = false, tourI = 0, tourPh 
 const tourOv = i => ((((layout.zmap || {})["4"] || {}).tour) || {})[i] || {};
 const tourName = i => tourOv(i).t || TOUR[i].t;
 const tourTxt = i => { const o = ((((layout.zmap || {})["4"] || {}).tour) || {})[i] || {}; return o[tourMode] || TOUR[i][tourMode]; };
-const tourPhotos = i => { const L = photos4(), o = tourOv(i); if (Array.isArray(o.ph)) return o.ph.map(id => L.find(p => p.id === id)).filter(Boolean); return TOUR[i].ph.map(n => L.find(p => p.id === "f" + String(n).padStart(2, "0"))).filter(Boolean); };
+const tourPhotos = i => { const A = tourPhotos0(i); if (!document.body.classList.contains("tourGuest")) return A; const B = A.filter(p => !LX_NG.has(p.id)); return (B.length ? B : A.slice(0, 1)).slice(0, 2); };   /* 版 10.1 */
+const tourPhotos0 = i => { const L = photos4(), o = tourOv(i); if (Array.isArray(o.ph)) return o.ph.map(id => L.find(p => p.id === id)).filter(Boolean); return TOUR[i].ph.map(n => L.find(p => p.id === "f" + String(n).padStart(2, "0"))).filter(Boolean); };
 function tourCam(f, ms){ if (!S3) return; const q = S3.P(f[0], f[1]), sh = S3.narrow ? [0, 24] : [14, 4], T = new THREE.Vector3(q[0] + sh[0], 0, q[1] + sh[1]);
   const C = T.clone().add(new THREE.Vector3(0, 44, 46)); if (S3.tourMk){ S3.tourMk.position.set(q[0], S3.mkY, q[1]); if (S3.guide) S3.tourMk.rotation.y = 0; }
   if (!ms){ S3.camera.position.copy(C); S3.controls.target.copy(T); S3.controls.update(); S3.draw(); } else S3.flyTo(C, T, ms); }
@@ -4377,7 +4386,13 @@ function sgLux(){
    ・文字だけの場面は、左に写真(その章の写真 → なければ社内の写真)、右に「見出し1つ＋要点」
    ・表や図の多い場面は、写真をうすく後ろに敷く。写真のある場面はそのまま
    ・会社概要は大きな数字、機械作業は「全国」、おわりは名刺とホームページの読み取りの印 */
-const LX_PH = { hello:["f38","f15","f14","f11"], strength:["f14","f32","f13"], kikai:["f33","f02"], metal:["f19","f02","f17"], flow:["f08","f03","f12","f30"], equip:["f06","f01","f16"], permit:["f15","f38"], kanri:["f40","f37","f38"], env:["f11","f20","f10","f22"], town:["f21","f22","f14"], end:["f38"] };
+const LX_PH = {   /* 版 10.1：見ばえのよい写真だけを選んだ(フレコンバッグの山・撮った人の影・ごちゃごちゃした物置は使わない) */
+  hello:["INTRO","LOT:1","P:f04","P:f38"], strength:["S:sf_diag","S:k_cut","S:s25_side"], kikai:["S:k_work","S:k_lift","S:k_cut","S:s25_ramp"],
+  metal:["S:m1","S:m2","P:f69","P:f44"], flow:["P:f03","P:f68","P:f09","P:f44"], equip:["S:s25_side","S:sf_side","S:sf_door","S:s25_front"],
+  permit:["S:sf_door","S:s25_door","INTRO"], kanri:["LOT:1","P:f04","INTRO"], env:["P:f64","P:f03","P:f57","LOT:1"], town:["P:f64","LOT:2","P:f04"], end:["INTRO"] };
+const LX_NG = new Set("f01 f02 f10 f12 f13 f15 f17 f18 f19 f20 f21 f22 f23 f24 f25 f26 f27 f28 f29 f31 f37 f39 f40 f42 f45 f46 f47 f48 f49 f50 f51 f55 f59 f60 f61 f62 f65 f66".split(" "));
+function lxSrc(r){ try { if (r === "INTRO") return $("trIntro").querySelector("img").src; const [k, v] = r.split(":");
+  if (k === "S") return SGI[v]; if (k === "P") return (PHOTOS4.find(x => x.id === v) || {}).src; if (k === "LOT") return LOTS[v] && LOTS[v].img; } catch(e){} return null; }
 const LX_HEAD = {
   "会社概要":["1974年から、\n上田で資源をつなぐ。", ""],
   "3つの事業":["集める・動かす・片づける。", "金属の回収、機械の移動、産業廃棄物の収集運搬までを、一社で。"],
@@ -4389,8 +4404,7 @@ const LX_HEAD = {
   "環境への取り組み":["地球に優しい関根商店。", "資源のリサイクルで、社会に貢献します。"],
   "地域とともに":["上田のまちと、いっしょに。", ""] };
 const LX_QR = "<path d='M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM9,0H10V1H9zM10,0H11V1H10zM12,0H13V1H12zM13,0H14V1H13zM14,0H15V1H14zM18,0H19V1H18zM19,0H20V1H19zM20,0H21V1H20zM21,0H22V1H21zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM0,1H1V2H0zM6,1H7V2H6zM8,1H9V2H8zM9,1H10V2H9zM11,1H12V2H11zM14,1H15V2H14zM18,1H19V2H18zM24,1H25V2H24zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM9,2H10V3H9zM10,2H11V3H10zM13,2H14V3H13zM14,2H15V3H14zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM9,3H10V4H9zM10,3H11V4H10zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM13,4H14V5H13zM14,4H15V5H14zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM24,4H25V5H24zM0,5H1V6H0zM6,5H7V6H6zM9,5H10V6H9zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM18,5H19V6H18zM24,5H25V6H24zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM10,7H11V8H10zM11,7H12V8H11zM12,7H13V8H12zM13,7H14V8H13zM15,7H16V8H15zM0,8H1V9H0zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM9,8H10V9H9zM11,8H12V9H11zM12,8H13V9H12zM15,8H16V9H15zM17,8H18V9H17zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM0,9H1V10H0zM9,9H10V10H9zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM13,10H14V11H13zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM2,11H3V12H2zM3,11H4V12H3zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM18,11H19V12H18zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM16,12H17V13H16zM18,12H19V13H18zM24,12H25V13H24zM0,13H1V14H0zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM7,13H8V14H7zM9,13H10V14H9zM14,13H15V14H14zM15,13H16V14H15zM20,13H21V14H20zM23,13H24V14H23zM0,14H1V15H0zM1,14H2V15H1zM5,14H6V15H5zM6,14H7V15H6zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM15,14H16V15H15zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM0,15H1V16H0zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM8,15H9V16H8zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM17,15H18V16H17zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM0,16H1V17H0zM2,16H3V17H2zM5,16H6V17H5zM6,16H7V17H6zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM8,17H9V18H8zM11,17H12V18H11zM12,17H13V18H12zM14,17H15V18H14zM16,17H17V18H16zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM0,18H1V19H0zM1,18H2V19H1zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM20,18H21V19H20zM24,18H25V19H24zM0,19H1V20H0zM6,19H7V20H6zM8,19H9V20H8zM9,19H10V20H9zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM20,19H21V20H20zM23,19H24V20H23zM0,20H1V21H0zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM23,20H24V21H23zM24,20H25V21H24zM0,21H1V22H0zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM8,21H9V22H8zM9,21H10V22H9zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM17,21H18V22H17zM18,21H19V22H18zM23,21H24V22H23zM24,21H25V22H24zM0,22H1V23H0zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM9,22H10V23H9zM12,22H13V23H12zM13,22H14V23H13zM16,22H17V23H16zM17,22H18V23H17zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM0,23H1V24H0zM6,23H7V24H6zM9,23H10V24H9zM14,23H15V24H14zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM22,23H23V24H22zM23,23H24V24H23zM24,23H25V24H24zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM18,24H19V25H18zM21,24H22V25H21zM24,24H25V25H24z' id='qr-path' fill='#000000' fill-opacity='1' fill-rule='nonzero' stroke='none'/>";
-function lxPool(ch){ const P = [], seen = {}; (SG.scenes || []).forEach(sc => { String(sc.html || "").replace(/<img[^>]+src="(data:image\/[^"]{3000,})"/g, (m, u) => { if (!seen[u.slice(-80)]){ seen[u.slice(-80)] = 1; P.push(u); } return m; }); });
-  (LX_PH[ch] || LX_PH.hello).forEach(id => { const p = (typeof PHOTOS4 !== "undefined" ? PHOTOS4 : []).find(x => x.id === id); if (p) P.push(p.src); }); return P; }
+function lxPool(ch){ return (LX_PH[ch] || LX_PH.hello).map(lxSrc).filter(Boolean); }
 function lxPhoto(src, bg){ const ph = $("lxPh"); if (!ph) return; if (!src){ ph.hidden = true; return; } ph.hidden = false; ph.classList.toggle("bg", bg === true); ph.classList.toggle("full", bg === "full");
   const a = $("lxPhA"), b = $("lxPhB"), cur = a.classList.contains("on") ? a : b, nx = cur === a ? b : a; if (cur.getAttribute("src") === src) return;
   nx.src = src; nx.classList.remove("on"); void nx.offsetWidth; nx.classList.add("on"); cur.classList.remove("on"); }
@@ -4407,14 +4421,15 @@ function lxCinema(){
   if (!card || hasImg){ lxPhoto(null); return; }
   sh.classList.add("lxcin");
   const h2 = card.querySelector(":scope > h2"), ht = h2 ? h2.textContent.trim() : "", wide = card.querySelector(".sgorg, .sgring, .sgtbl, table, svg, .sgdis, .sgnums, .sgtl, .sgkinds, .sgsteps") || card.textContent.length > 420 || /SDGs/.test(ht);
-  if (h2 && !card.querySelector(".lxk")){ const H = LX_HEAD[ht], kk = document.createElement("div"); kk.className = "lxk"; kk.textContent = H ? ht : String(SG_CH[ch] || "").replace(LUX_RX, "").trim(); h2.before(kk);
+  if (h2 && !card.querySelector(".lxk")){ const H = LX_HEAD[ht], kk = document.createElement("div"); kk.className = "lxk"; kk.textContent = (H ? ht : String(SG_CH[ch] || "").replace(LUX_RX, "").trim()).replace(/（ホームページより）/g, ""); h2.before(kk); if (!H) h2.textContent = h2.textContent.replace(/（ホームページより）/g, "");
     if (H){ h2.innerHTML = esc(H[0]).replace(/\n/g, "<br>"); if (H[1]){ const p = document.createElement("p"); p.className = "lxlead"; p.textContent = H[1]; h2.after(p); }
       if (H[2]){ const b = document.createElement("div"); b.className = "lxbadge"; b.innerHTML = `<small>${esc(H[2][0])}</small><b>${esc(H[2][1])}</b>`; sh.appendChild(b); } } }
   if (ht === "会社概要" && !card.querySelector(".lxbig")){ const dd = [...card.querySelectorAll("dt")].find(x => /設立/.test(x.textContent)), y = dd && (dd.nextElementSibling.textContent.match(/(19|20)\d\d/) || [])[0];
     const st = [...card.querySelectorAll("dt")].find(x => /従業員/.test(x.textContent));
     if (y){ const b = document.createElement("div"); b.className = "lxbig"; b.innerHTML = `<b>${new Date().getFullYear() - Number(y)}</b><span>年</span><em>${esc(dd.nextElementSibling.textContent.replace(/（.*$/, ""))} 設立${st ? "<br>従業員 " + esc(st.nextElementSibling.textContent.replace(/（.*$/, "")) : ""}</em>`;
       const ld = card.querySelector(".lxlead") || card.querySelector("h2"); ld.after(b); lxCount([b.querySelector("b")]); }
-    card.querySelectorAll("dt").forEach(x => { if (/資本金|拠点|電話|設立|従業員/.test(x.textContent)){ x.nextElementSibling.remove(); x.remove(); } }); }
+    card.querySelectorAll("dt").forEach(x => { if (/事業内容/.test(x.textContent)){ x.textContent = "事業"; x.nextElementSibling.textContent = "金属・非鉄金属・レアメタルの回収／機械の移動・据え付け・撤去／産業廃棄物の収集運搬と処分"; }
+      if (/資本金|拠点|電話|設立|従業員/.test(x.textContent)){ x.nextElementSibling.remove(); x.remove(); } }); }
   if (h2 && !LX_HEAD[ht] && !h2.querySelector("br")){ const t2 = h2.textContent, i = t2.indexOf("、"); if (i > 3 && t2.length > 13 && i < t2.length - 3) h2.innerHTML = esc(t2.slice(0, i + 1)) + "<br>" + esc(t2.slice(i + 1)); }
   if (wide){ lxPhoto(pick, true); return; }
   sh.classList.add("lxsplit"); lxPhoto(pick, false);
