@@ -839,6 +839,35 @@
   .lxph::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,9,15,0) 35%,#06090f 98%),linear-gradient(180deg,rgba(6,9,15,.55) 0%,rgba(6,9,15,0) 22%,rgba(6,9,15,0) 62%,rgba(6,9,15,.9) 100%); }
   .lxph.bg { width:100%; } .lxph.bg img.on { opacity:.2; } .lxph.bg::after { background:radial-gradient(ellipse at 50% 45%,rgba(6,9,15,.3),#06090f 85%); }
   @keyframes lxKB { from { transform:scale(1.02); } to { transform:scale(1.1); } }
+  /* ===== 版 10.3：構内めぐり(お客さま向け)は写真が主役。3Dは使わず、地図は右上(大きな画面では右側)に小さく ===== */
+  .ptour { position:fixed; inset:0; z-index:95; background:#05080f; color:#fff; overflow:hidden; font-family:inherit; }
+  .ptIm { position:absolute; inset:0; overflow:hidden; } .ptIm img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease; }
+  .ptIm img.on { opacity:1; animation:lxKB 14s ease-out forwards; }
+  .ptIm::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 42%,rgba(0,0,0,.93) 80%); }
+  .ptTop { position:absolute; left:18px; right:150px; top:max(16px, env(safe-area-inset-top)); z-index:3; } .ptTop small { display:block; font-size:12px; letter-spacing:.3em; color:#6ee7b7; font-weight:800; white-space:nowrap; }
+  .ptPr { display:flex; gap:3px; margin-top:8px; } .ptPr i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.25); transition:background .4s; } .ptPr i.on { background:#38bdf8; box-shadow:0 0 6px #38bdf8; }
+  .ptX { position:absolute; left:auto; right:14px; bottom:auto; top:max(14px, env(safe-area-inset-top)); z-index:5; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.35); color:#fff; font-size:16px; }
+  .ptMap { position:absolute; right:14px; top:calc(max(14px, env(safe-area-inset-top)) + 50px); width:124px; height:150px; z-index:3; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,.4); background:#05080f; box-shadow:0 8px 20px rgba(0,0,0,.5); }
+  .ptMap svg, .ptMap2 svg { width:100%; height:100%; display:block; }
+  .ptBot { position:absolute; left:20px; right:20px; bottom:max(22px, env(safe-area-inset-bottom)); z-index:3; animation:lxIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  .ptNo { font-family:Consolas,"Courier New",monospace; color:#38bdf8; font-weight:700; letter-spacing:.15em; font-size:13px; }
+  .ptBot h2 { margin:4px 0 8px; font-size:clamp(26px,4.4vw,48px); line-height:1.25; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+  .ptBot p { margin:0 0 14px; font-size:clamp(14px,1.5vw,17px); line-height:1.85; color:#e2e8f0; text-shadow:0 1px 6px rgba(0,0,0,.8); max-width:760px; }
+  .ptDots { display:flex; gap:6px; margin-bottom:14px; min-height:6px; } .ptDots i { width:6px; height:6px; border-radius:3px; background:rgba(255,255,255,.35); cursor:pointer; transition:width .3s; } .ptDots i.on { background:#fff; width:18px; }
+  .ptNav { display:flex; gap:10px; justify-content:center; } .ptNav button { width:50px; height:50px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.3); color:#fff; font-size:15px; }
+  .ptNav button.p { width:68px; border-radius:999px; background:#fff; color:#0b1220; border-color:#fff; } .ptNav button:disabled { opacity:.3; }
+  .ptSide { display:none; }
+  .ptMapImg { filter:invert(1) hue-rotate(180deg) brightness(.75) contrast(1.1); opacity:.85; }
+  .ptPin text { font-family:Consolas,"Courier New",monospace; font-weight:700; } .ptPin.on circle.r { animation:ptPulse 1.8s ease-in-out infinite; }
+  @keyframes ptPulse { 50% { opacity:.25; } }
+  @media (min-width:900px){
+    .ptIm { right:380px; } .ptIm::after { background:linear-gradient(90deg,rgba(5,8,15,0) 62%,#05080f 100%),linear-gradient(0deg,rgba(5,8,15,.9) 0%,rgba(5,8,15,0) 45%); }
+    .ptMap { display:none; } .ptTop { right:400px; left:36px; top:26px; } .ptBot { left:36px; right:416px; bottom:34px; } .ptNav { justify-content:flex-start; }
+    .ptSide { display:flex; flex-direction:column; gap:16px; position:absolute; right:0; top:0; bottom:0; width:380px; box-sizing:border-box; padding:72px 26px 28px; border-left:1px solid rgba(148,163,184,.15); z-index:3; }
+    .ptSide small { font-size:12px; letter-spacing:.35em; color:#6ee7b7; font-weight:800; } .ptMap2 { height:min(46vh,380px); border-radius:14px; overflow:hidden; border:1px solid rgba(148,163,184,.25); background:#05080f; }
+    .ptSide ol { list-style:none; margin:0; padding:0; font-size:13.5px; color:#94a3b8; overflow:auto; } .ptSide li { padding:6px 0; border-bottom:1px solid rgba(148,163,184,.1); cursor:pointer; }
+    .ptSide li b { font-family:Consolas,"Courier New",monospace; color:#64748b; margin-right:8px; } .ptSide li.on { color:#fff; font-weight:800; } .ptSide li.on b { color:#38bdf8; } .ptSide li.dn { color:#64748b; } }
+
   /* 版 10.2：時代の流れ */
   .lxera { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } .lxera > div { border:1px solid #e2e8f0; border-radius:12px; padding:14px; animation:sgIn .5s ease-out both; }
   .lxera small { display:block; font-size:13px; font-weight:800; color:#c2410c; letter-spacing:.2em; } .lxera b { display:block; font-size:22px; margin:2px 0 8px; } .lxera ul { margin:0; padding-left:1.1em; font-size:14px; line-height:1.7; } .lxera li.mo { list-style:none; margin-left:-1.1em; color:#64748b; }
@@ -916,7 +945,7 @@
 <body>
 <script>/* 版 9.7：ISO管理「環境への取り組み」の中に開くとき(?embed=1)は、社内案内だけを出す */ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.2</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.3</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -1084,6 +1113,15 @@
   <div class="phbar"><button id="phPrev">◀ 前</button><button id="phNext">次 ▶</button><button id="phTxtB">✏️ 説明を書く</button><button id="phClose">✕ 閉じる</button></div>
   <div class="phtxt" id="phTxt" hidden><input id="phTxtN" placeholder="場所の名前（例：⑤倉庫-1の前）"><textarea id="phTxtD" rows="4" placeholder="くわしい説明（何をしている所か・気をつけることなど）"></textarea><div class="phbar"><button id="phTxtSave">✓ 保存</button><button id="phDel" hidden>🗑 この写真を消す</button></div></div>
   <div class="phbar" id="phEdit" hidden><button id="phRotL">↺ 向き</button><button id="phRotR">↻ 向き</button><button id="phMove">↔ 撮った場所を動かす</button><input id="phNameIn" class="vin" style="width:180px;height:44px;text-align:left;padding:0 8px;" placeholder="名前を直す"><button id="phRename">✓ 名前</button></div></div>
+<div class="ptour" id="ptour" hidden>   <!-- 版 10.3：お客さま向けの構内めぐり(写真が主役・地図は脇役) -->
+  <div class="ptIm"><img id="ptA" alt=""><img id="ptB" alt=""></div>
+  <div class="ptTop"><small id="ptK"></small><div class="ptPr" id="ptPr"></div></div>
+  <button class="ptX" id="ptClose" aria-label="閉じる">✕</button>
+  <div class="ptMap" id="ptMap"></div>
+  <div class="ptSide"><small>構内めぐり</small><div class="ptMap2" id="ptMap2"></div><ol id="ptList"></ol></div>
+  <div class="ptBot"><div class="ptNo" id="ptNo"></div><h2 id="ptT"></h2><p id="ptTx"></p><div class="ptDots" id="ptDots"></div>
+    <div class="ptNav"><button id="ptPrev" aria-label="前の場所">◀</button><button id="ptPlay" class="p" aria-label="止める">❚❚</button><button id="ptNext" aria-label="次の場所">▶</button></div></div>
+</div>
 <div class="sgshow" id="sgShow" hidden>
   <div class="lxph" id="lxPh" hidden><img id="lxPhA" alt=""><img id="lxPhB" alt=""></div>
   <div class="sgtop"><b id="sgTitle"></b><span id="sgDots"></span><button id="sgClose">✕</button></div>
@@ -1288,7 +1326,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "10.2", APP_VER_DATE = "2026年12月13日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "10.3", APP_VER_DATE = "2026年12月14日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -3631,7 +3669,45 @@ const tourPhotos0 = i => { const L = photos4(), o = tourOv(i); if (Array.isArray
 function tourCam(f, ms){ if (!S3) return; const q = S3.P(f[0], f[1]), sh = S3.narrow ? [0, 24] : [14, 4], T = new THREE.Vector3(q[0] + sh[0], 0, q[1] + sh[1]);
   const C = T.clone().add(new THREE.Vector3(0, 44, 46)); if (S3.tourMk){ S3.tourMk.position.set(q[0], S3.mkY, q[1]); if (S3.guide) S3.tourMk.rotation.y = 0; }
   if (!ms){ S3.camera.position.copy(C); S3.controls.target.copy(T); S3.controls.update(); S3.draw(); } else S3.flyTo(C, T, ms); }
-function tourStart(skipIntro){ tourKind = "tour"; tourOn = true; tourI = 0; tourPh = 0; tourSaid = -1; sPhOnly = false; sPhEdit = false; document.body.classList.add("touring"); $("tour").hidden = true;
+
+/* ===== 版 10.3：お客さま向けの構内めぐり(写真が主役) ===== */
+const PT = { on:false, src:"" };
+function ptName(i){ return tourName(i).replace(/[①-⑳]/g, "").trim(); }
+function ptMapSvg(big){
+  const all = TOUR_PATH.filter(Boolean).flat().concat(TOUR.map(t => t.f)), xs = all.map(p => p[0]), ys = all.map(p => p[1]), m = 70;
+  const x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m, w = Math.max(...xs) - x0 + m, h = Math.max(...ys) - y0 + m, L4 = LOTS["4"] || {}, r = big ? 16 : 26;
+  const seg = TOUR_PATH.map((p, k) => p ? `<polyline class="ptSeg" data-k="${k}" points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : "").join("");
+  const pins = TOUR.map((t, k) => `<g class="ptPin" data-k="${k}" transform="translate(${t.f[0]} ${t.f[1]})"><circle class="r" r="${r * 1.9}" fill="rgba(56,189,248,.35)" opacity="0"/><circle class="c" r="${r}"/><text y="${r * .38}" text-anchor="middle" font-size="${r * 1.05}">${k + 1}</text></g>`).join("");
+  return `<svg viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#05080f"/>${L4.img ? `<image class="ptMapImg" href="${L4.img}" x="0" y="0" width="${L4.w}" height="${L4.h}" preserveAspectRatio="none"/>` : ""}<g stroke-width="${big ? 7 : 11}">${seg}</g>${pins}</svg>`; }
+function ptStart(){
+  tourKind = "tour"; tourOn = true; tourI = 0; tourPh = 0; tourSaid = -1; tourIntro = false; tourPlay = true; PT.on = true; PT.src = "";
+  document.body.classList.add("tourGuest", "ptOn"); $("tour").hidden = true;
+  $("ptMap").innerHTML = ptMapSvg(false); $("ptMap2").innerHTML = ptMapSvg(true);
+  $("ptPr").innerHTML = TOUR.map(() => "<i></i>").join(""); $("ptList").innerHTML = TOUR.map((t, k) => `<li data-k="${k}"><b>${String(k + 1).padStart(2, "0")}</b>${esc(ptName(k))}</li>`).join("");
+  $("ptList").querySelectorAll("li").forEach(li => li.onclick = () => { tourPlay = false; tourGo(+li.dataset.k, false); });
+  const o = $("ptour"); o.hidden = false; tourPanel(); tourTick(); }
+function ptDraw(){ if (!PT.on) return;
+  const n = TOUR.length, L = tourPhotos(tourI), p = L[tourPh], two = s => String(s).padStart(2, "0");
+  $("ptK").textContent = `構内めぐり　${two(tourI + 1)} / ${two(n)}`; [...$("ptPr").children].forEach((x, k) => x.classList.toggle("on", k <= tourI));
+  if (p && p.src !== PT.src){ PT.src = p.src; const a = $("ptA"), b = $("ptB"), cur = a.classList.contains("on") ? a : b, nx = cur === a ? b : a; nx.src = p.src; nx.classList.remove("on"); void nx.offsetWidth; nx.classList.add("on"); cur.classList.remove("on"); }
+  $("ptNo").textContent = two(tourI + 1); $("ptT").textContent = ptName(tourI); $("ptTx").textContent = tourTxt(tourI);
+  const bt = document.querySelector(".ptBot"); if (bt.dataset.i !== String(tourI)){ bt.dataset.i = tourI; bt.style.animation = "none"; void bt.offsetWidth; bt.style.animation = ""; }
+  $("ptDots").innerHTML = L.length > 1 ? L.map((x, k) => `<i class="${k === tourPh ? "on" : ""}" data-k="${k}"></i>`).join("") : "";
+  $("ptDots").querySelectorAll("i").forEach(d => d.onclick = () => { tourPh = +d.dataset.k; tourPanel(); });
+  $("ptPlay").textContent = tourPlay ? "❚❚" : "▶"; $("ptPrev").disabled = tourI === 0; $("ptNext").disabled = tourI === n - 1;
+  [...$("ptList").children].forEach((li, k) => { li.classList.toggle("on", k === tourI); li.classList.toggle("dn", k < tourI); });
+  ["ptMap", "ptMap2"].forEach(id => { const sv = $(id);
+    sv.querySelectorAll(".ptSeg").forEach(g => { const k = +g.dataset.k; g.setAttribute("stroke", k <= tourI ? "#38bdf8" : "rgba(148,163,184,.45)"); g.setAttribute("stroke-dasharray", k <= tourI ? "" : "2 16"); g.style.filter = k === tourI ? "drop-shadow(0 0 6px #38bdf8)" : ""; });
+    sv.querySelectorAll(".ptPin").forEach(g => { const k = +g.dataset.k, on = k === tourI; g.classList.toggle("on", on); g.querySelector(".r").setAttribute("opacity", on ? "1" : "0");
+      const c = g.querySelector(".c"); c.setAttribute("fill", on ? "#38bdf8" : k < tourI ? "#0e3a52" : "#0b1220"); c.setAttribute("stroke", on ? "#fff" : "#7dd3fc"); c.setAttribute("stroke-width", on ? 5 : 3); g.querySelector("text").setAttribute("fill", on ? "#0b1220" : "#e2e8f0"); }); }); }
+function ptEnd(){ PT.on = false; $("ptour").hidden = true; document.body.classList.remove("tourGuest", "ptOn"); }
+document.addEventListener("click", e => { const id = e.target && e.target.id; if (!PT.on || !id || !/^pt/.test(id)) return;
+  if (id === "ptClose") tourEnd();
+  if (id === "ptNext"){ tourPlay = false; tourGo(tourI + 1, true); }
+  if (id === "ptPrev"){ tourPlay = false; tourGo(tourI - 1, false); }
+  if (id === "ptPlay"){ tourPlay = !tourPlay; tourPanel(); if (tourPlay) tourTick(); else clearTimeout(tourTimer); } });
+function tourStart(skipIntro){ if (typeof sgLuxOn === "function" && sgLuxOn() && !$("siteView").classList.contains("tools")){ ptStart(); return; }   /* 版 10.3 */
+  tourKind = "tour"; tourOn = true; tourI = 0; tourPh = 0; tourSaid = -1; sPhOnly = false; sPhEdit = false; document.body.classList.add("touring"); $("tour").hidden = true;
   document.body.classList.add("tourLx"); document.body.classList.toggle("tourGuest", typeof sgLuxOn === "function" && sgLuxOn());   /* 版 9.9 */
   const it = $("trIntro"); it.classList.remove("out"); it.hidden = true; clearTimeout(tourTimer); tourIntro = true; tourIntroAt = 0; const tw = () => { if (S3 || !tourOn) tourIntroEnd(); else tourTimer = setTimeout(tw, 200); }; tourTimer = setTimeout(tw, 400);
   { const hd = document.querySelector("header"), y = $("siteStage").getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 6; window.scrollTo({ top:Math.max(0, y), behavior:"smooth" }); }
@@ -3670,8 +3746,10 @@ function guideLoop(now){ const sp = GUIDE.spr;
   const st = Math.floor((now - GUIDE.t) / 380);
   if (st !== GUIDE.lastStep){ GUIDE.lastStep = st; ["k","c"].forEach((w, i) => { sp[w].material.rotation = ((st + i) % 2 ? 1 : -1) * 0.07; }); S3.draw(); }
   requestAnimationFrame(guideLoop); }
-function tourEnd(){ tourOnDone = null; clearTimeout(tourBigT); if ($("trBig")) $("trBig").hidden = true; try { speechSynthesis.cancel(); } catch(e){} tourOn = false; tourPlay = false; tourIntro = false; $("trIntro").hidden = true; guideStop(); clearTimeout(tourTimer); cancelAnimationFrame(tourAnim); document.body.classList.remove("touring", "tourLx", "tourGuest"); tourPins = null; $("tour").hidden = true; if (!$("siteView").classList.contains("tools")){ closeSite3D(); return; } setTimeout(() => { buildSite3D(); S3 && S3.focus4(); }, 60); }
-function tourGo(i, walk){ if (!S3) return; clearTimeout(tourTimer); cancelAnimationFrame(tourAnim); const from = tourI; tourI = Math.max(0, Math.min(TOUR.length - 1, i)); tourPh = 0; tourSaid = tourI; tourPanel();
+function tourEnd(){ if (PT.on){ ptEnd(); tourOnDone = null; try { speechSynthesis.cancel(); } catch(e){} tourOn = false; tourPlay = false; clearTimeout(tourTimer); return; }   /* 版 10.3 */
+  tourOnDone = null; clearTimeout(tourBigT); if ($("trBig")) $("trBig").hidden = true; try { speechSynthesis.cancel(); } catch(e){} tourOn = false; tourPlay = false; tourIntro = false; $("trIntro").hidden = true; guideStop(); clearTimeout(tourTimer); cancelAnimationFrame(tourAnim); document.body.classList.remove("touring", "tourLx", "tourGuest"); tourPins = null; $("tour").hidden = true; if (!$("siteView").classList.contains("tools")){ closeSite3D(); return; } setTimeout(() => { buildSite3D(); S3 && S3.focus4(); }, 60); }
+function tourGo(i, walk){ if (PT.on){ clearTimeout(tourTimer); tourI = Math.max(0, Math.min(TOUR.length - 1, i)); tourPh = 0; tourSaid = -1; tourPanel(); if (tourPlay) tourTick(); return; }   /* 版 10.3 */
+  if (!S3) return; clearTimeout(tourTimer); cancelAnimationFrame(tourAnim); const from = tourI; tourI = Math.max(0, Math.min(TOUR.length - 1, i)); tourPh = 0; tourSaid = tourI; tourPanel();
   const path = walk && tourI === from + 1 ? TOUR_PATH[tourI] : null;
   if (!path){ tourCam(TOUR[tourI].f, 1200); tourTimer = setTimeout(() => tourBig(tourTick), 1250); return; }
   const pts = path.map(p => S3.P(p[0], p[1])), seg = [], tot = [0]; for (let k = 0; k < pts.length - 1; k++){ const l = Math.hypot(pts[k+1][0]-pts[k][0], pts[k+1][1]-pts[k][1]); seg.push(l); tot.push(tot[k] + l); }
@@ -3703,7 +3781,7 @@ function tourPanel(){ const st = TOUR[tourI], L = tourPhotos(tourI), p = L[tourP
   $("trThumbs").innerHTML = L.map((x, k) => `<img src="${x.src}" data-tp="${k}" class="${k === tourPh ? "on" : ""}" alt="">`).join("");
   $("trThumbs").querySelectorAll("[data-tp]").forEach(im => im.onclick = () => { tourPh = +im.dataset.tp; tourPanel(); });
   const on = $("trThumbs").querySelector(".on"), tb = $("trThumbs"); if (on) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.clientWidth / 2 + on.clientWidth / 2);
-  $("trPrev").disabled = tourI === 0; $("trNext").disabled = tourI === TOUR.length - 1; }
+  $("trPrev").disabled = tourI === 0; $("trNext").disabled = tourI === TOUR.length - 1; if (PT.on) ptDraw(); }
 function saveTourTxt(i, txt){ const ov = Object.assign({}, (((layout.zmap || {})["4"] || {}).tour) || {}); ov[i] = Object.assign({}, ov[i] || {}, { [tourMode]: txt });
   layout.zmap = layout.zmap || {}; layout.zmap["4"] = Object.assign({}, layout.zmap["4"] || {}, { tour:ov }); if (trial && sharedLayout){ sharedLayout.zmap = sharedLayout.zmap || {}; sharedLayout.zmap["4"] = Object.assign({}, sharedLayout.zmap["4"] || {}, { tour:ov }); }
   tourPanel(); toast("文を直しました");
