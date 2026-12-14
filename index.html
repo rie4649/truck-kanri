@@ -839,6 +839,9 @@
   .lxph::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,9,15,0) 35%,#06090f 98%),linear-gradient(180deg,rgba(6,9,15,.55) 0%,rgba(6,9,15,0) 22%,rgba(6,9,15,0) 62%,rgba(6,9,15,.9) 100%); }
   .lxph.bg { width:100%; } .lxph.bg img.on { opacity:.2; } .lxph.bg::after { background:radial-gradient(ellipse at 50% 45%,rgba(6,9,15,.3),#06090f 85%); }
   @keyframes lxKB { from { transform:scale(1.02); } to { transform:scale(1.1); } }
+  /* 版 10.4：アプリのつながりの図は、画面の高さにおさめる */
+  .tsgHost .rdw svg { max-height:calc(100vh - 400px); width:auto !important; max-width:100%; margin:0 auto; }
+  .tsgHost .rdw { max-width:100%; }
   /* ===== 版 10.3：構内めぐり(お客さま向け)は写真が主役。3Dは使わず、地図は右上(大きな画面では右側)に小さく ===== */
   .ptour { position:fixed; inset:0; z-index:95; background:#05080f; color:#fff; overflow:hidden; font-family:inherit; }
   .ptIm { position:absolute; inset:0; overflow:hidden; } .ptIm img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease; }
@@ -945,7 +948,7 @@
 <body>
 <script>/* 版 9.7：ISO管理「環境への取り組み」の中に開くとき(?embed=1)は、社内案内だけを出す */ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.3</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.4</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -1326,7 +1329,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "10.3", APP_VER_DATE = "2026年12月14日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "10.4", APP_VER_DATE = "2026年12月14日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -3835,6 +3838,13 @@ function sgFacts(D){ const now = new Date().getFullYear(), F = {};
   F.acts = D.ev.filter(e => (tn.includes(String(e.title || "").trim()) || am.includes(e.mark)) && e.date && e.date <= sgYmd()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   F.actsFy = F.acts.filter(e => sgFy(String(e.date).slice(0,7)) === fy);
   return F; }
+/* 版 10.4：ISO管理の「アプリのつながり」の図を読みこんで、光が流れる形で見せる(読み込みは ISO管理と同じ：1日1回・マスタは7日に1回) */
+function tgLib(){ return window.TSG ? Promise.resolve(window.TSG) : (tgLib.p = tgLib.p || new Promise((ok, ng) => { const s = document.createElement("script"); s.src = "https://rie4649.github.io/iso-kanri/tsunagari.js"; s.onload = () => ok(window.TSG); s.onerror = ng; document.head.appendChild(s); })); }
+async function tgMount(root, t){ const el = root.querySelector('.tsgHost[data-t="' + t + '"]'); if (!el) return; el.innerHTML = '<div style="padding:30px;text-align:center;color:#94a3b8;">読みこんでいます…</div>';
+  try { const T = await tgLib(); if (!el.isConnected) return; el.innerHTML = "";
+    if (t === "main") await T.render(el, db, { show:true }); else if (t === "master") await T.renderMaster(el, db, { show:true }); else T.renderStack(el, { show:true });
+    el.querySelectorAll(".rdk, h3.sub, p.note").forEach(x => x.remove());   /* 会社案内では図だけ */
+    setTimeout(() => { if (el.isConnected && T.play) T.play(); }, 1200); } catch(e){ console.error(e); el.innerHTML = '<div style="padding:20px;color:#94a3b8;">図を読みこめませんでした</div>'; } }
 const sgCard = (h2, inner) => `<div class="sgcard">${h2 ? `<h2>${h2}</h2>` : ""}${inner}</div>`;
 const sgN = (i, k, v, u, sub, d) => `<div class="sgnum" style="animation-delay:${d || 0}s"><div class="i">${i}</div><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
 /* ===== 版7.6：「会社のいま」の数字を、ISO管理と同じ数え方でここでも自動で数える（手で書き写さない） =====
@@ -4046,6 +4056,15 @@ async function sgScenes(ch){ const [D, X] = await Promise.all([isoLoad(), ch ===
     const ks = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
     S.push({ say: (F.actsFy.length ? `地域の皆様とともに、` : "") + (F.actsFy.length ? `今年度は${F.actsFy.length}回、草刈りや美化活動を行いました。` : "地域の皆様と一緒に、草刈りや美化活動を行っています。"),
       html:sgCard("🤝 地域とともに", (ks.length ? `<div class="sgnums">${ks.slice(0,4).map((k, i) => sgN("🌿", esc(k), cnt[k], "回", "今年度", i*.1)).join("")}</div>` : "") + (F.acts.length ? `<div class="sgtl" style="margin-top:10px;">${F.acts.slice(0,6).map(e => `<div><b>${esc(e.date)}</b><span>${esc(e.title || e.mark || "")}</span></div>`).join("")}</div>` : `<div class="sgbiz"><div><span>🌿</span>しなの木通りの草刈り</div><div><span>🧹</span>上小環境美化活動</div></div>`)), btns: F.acts.length ? [["acts","🌿 活動の記録をぜんぶ"]] : null });
+  }
+  if (ch === "kanri"){   /* 版 10.4：アプリのつながり(ISO管理と同じ光る図)。図は ISO管理の tsunagari.js をそのまま使う */
+    const box = t => `<div class="tsgHost" data-t="${t}"></div>`;
+    S.push({ key:"tg:1", say:"関根商店のアプリのつながりです。現場の人が、ふだんの仕事のアプリに入れるだけで、記録が自動でISO管理に集まります。ISO管理が規格に合っているかを判定して、社長、視察の方、お客さま、行政などに、相手ごとの形で届けます。",
+      html:sgCard("アプリのつながり", box("main")), after:el => tgMount(el, "main") });
+    S.push({ key:"tg:2", say:"車両、社員、取引先、契約などの台帳は、マスタ管理の1か所で入れるだけです。直せば、点検ラクラク、配車ボード、ISO管理など、使うアプリ全部に自動で反映されます。",
+      html:sgCard("マスタ管理のつながり", box("master")), after:el => tgMount(el, "master") });
+    S.push({ key:"tg:3", say:"そして、わたしスタックが、会社のアプリを読んで、考えて、形にします。期限や遅れは、毎朝、本日の要注意としてお知らせします。写真を撮れば、書類の読み取りや、金属の見分け、現場の気づきの下書きも作ります。",
+      html:sgCard("スタックのつながり", box("stack")), after:el => tgMount(el, "stack") });
   }
   if (ch === "end"){
     S.push({ key:"end:1", say:"金属のこと、機械の移設のこと、産業廃棄物のこと。まずはお気軽にご相談ください。安全・丁寧・スピーディーにお応えします。", html:sgCard("", `<div class="sgend"><div class="co">株式会社 関根商店</div><div>${SG_HP.addr}</div><div class="tel">☎ ${SG_HP.tel}</div><a href="${SG_HP.url}" target="_blank" rel="noopener">🌐 ホームページ ${SG_HP.url}</a></div>`) });
@@ -4441,6 +4460,7 @@ function sgScene(k){ sgStop(); if (k < 0) k = 0; if (k >= SG.scenes.length){ sgC
   $("sgDet").hidden = true; $("sgEd").hidden = true; $("sgBody").innerHTML = sc.html + (sc.btns ? `<div class="sgbtns" style="width:min(100%,900px);">${sc.btns.map(b => `<button data-sgd="${b[0]}">${b[1]}</button>`).join("")}</div>` : ""); $("sgSay").textContent = sgWhoTxt(sgSayOf(sc)); sgWhoSet();
   if (sc.btns){ const c = $("sgBody").querySelector(".sgcard"), bb = $("sgBody").querySelector(".sgbtns"); if (c && bb) c.appendChild(bb); }
   sgLux();   /* 版 9.7 */
+  if (sc.after) try { sc.after($("sgBody")); } catch(e){ console.error(e); }   /* 版 10.4：中で動く図など */
   const bd = $("sgBody"); bd.scrollTop = 0; clearTimeout(SG.st); SG.st = setTimeout(() => { if (bd.scrollHeight > bd.clientHeight + 20) bd.scrollTo({ top:bd.scrollHeight, behavior:"smooth" }); }, 1800);   /* 長い時は下までゆっくり見せる */
   if (stkOn()){ const ch = SG.list[SG.ci]; stkReport({ active:true, chapter:ch, chapterName:String(SG_CH[ch] || ch).replace(/^\S+\s/, ""), scene:k + 1, total:SG.scenes.length, say:sgWhoTxt(sgSayOf(sc)) }); return; }   /* スタック連動中：声も自動送りもせず、セリフをスタックに渡す */
   sgSpeak(sgWhoTxt(sgSayOf(sc)), () => { if (SG.play) SG.timer = setTimeout(() => sgScene(SG.si + 1), bd.scrollHeight > bd.clientHeight + 20 ? 4000 : 2600); }); }   /* 版7.1：話し終わってから見る時間を長めに */
@@ -4488,6 +4508,9 @@ const LX_NG = new Set("f01 f02 f10 f12 f13 f15 f17 f18 f19 f20 f21 f22 f23 f24 f
 function lxSrc(r){ try { if (r === "INTRO") return $("trIntro").querySelector("img").src; const [k, v] = r.split(":");
   if (k === "S") return SGI[v]; if (k === "P") return (PHOTOS4.find(x => x.id === v) || {}).src; if (k === "LOT") return LOTS[v] && LOTS[v].img; } catch(e){} return null; }
 const LX_HEAD = {
+  "アプリのつながり":["入れるだけで、\n伝わる。", "現場のアプリの記録が、自動でISO管理に集まり、相手ごとに届きます。"],
+  "マスタ管理のつながり":["1か所で入れて、\nみんなで使う。", "台帳を直せば、使うアプリ全部に自動で反映されます。"],
+  "スタックのつながり":["読んで、考えて、\n形にする。", "AIのスタックが、期限・遅れ・写真の下書きまで先回りします。"],
   "会社概要":["1974年から、\n上田で資源をつなぐ。", ""],
   "時代の流れ":["昭和・平成・令和、\nそして次の時代へ。", ""],
   "3つの事業":["集める・動かす・片づける。", "金属の回収、機械の移動、産業廃棄物の収集運搬までを、一社で。"],
@@ -4515,7 +4538,7 @@ function lxCinema(){
   if (hero && himg && bd.querySelectorAll("img").length === 1){ sh.classList.add("lxhero"); hero.querySelectorAll("span").forEach(x => { if (x.textContent.trim() === "社内案内") x.textContent = "会社案内"; }); lxPhoto(himg.getAttribute("src"), "full"); return; }
   if (!card || hasImg){ lxPhoto(null); return; }
   sh.classList.add("lxcin");
-  const h2 = card.querySelector(":scope > h2"), ht = h2 ? h2.textContent.trim() : "", wide = card.querySelector(".lxera, .sgorg, .sgring, .sgtbl, table, svg, .sgdis, .sgnums, .sgtl, .sgkinds, .sgsteps") || card.textContent.length > 420 || /SDGs/.test(ht);
+  const h2 = card.querySelector(":scope > h2"), ht = h2 ? h2.textContent.trim() : "", wide = card.querySelector(".tsgHost, .lxera, .sgorg, .sgring, .sgtbl, table, svg, .sgdis, .sgnums, .sgtl, .sgkinds, .sgsteps") || card.textContent.length > 420 || /SDGs/.test(ht);
   if (h2 && !card.querySelector(".lxk")){ const H = LX_HEAD[ht], kk = document.createElement("div"); kk.className = "lxk"; kk.textContent = (H ? ht : String(SG_CH[ch] || "").replace(LUX_RX, "").trim()).replace(/（ホームページより）/g, ""); h2.before(kk); if (!H) h2.textContent = h2.textContent.replace(/（ホームページより）/g, "");
     if (H){ h2.innerHTML = esc(H[0]).replace(/\n/g, "<br>"); if (H[1]){ const p = document.createElement("p"); p.className = "lxlead"; p.textContent = H[1]; h2.after(p); }
       if (H[2]){ const b = document.createElement("div"); b.className = "lxbadge"; b.innerHTML = `<small>${esc(H[2][0])}</small><b>${esc(H[2][1])}</b>`; sh.appendChild(b); } } }
