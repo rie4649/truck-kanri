@@ -1329,7 +1329,7 @@
 
 <script>
 /* ===== アプリの版（直すたびに上げる。画面の上と印刷に出る） ===== */
-const APP_VER = "10.4", APP_VER_DATE = "2026年12月14日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
+const APP_VER = "10.5", APP_VER_DATE = "2026年12月16日"; try { document.getElementById("appVerTxt").textContent = "版 " + APP_VER; } catch(e){}
 /* ===== Firebase ===== */
 firebase.initializeApp({
   apiKey: "AIzaSyD99Mx0MnGpLSQjV7830bS7-gdCBSM9DGY",
@@ -4065,6 +4065,8 @@ async function sgScenes(ch){ const [D, X] = await Promise.all([isoLoad(), ch ===
       html:sgCard("マスタ管理のつながり", box("master")), after:el => tgMount(el, "master") });
     S.push({ key:"tg:3", say:"そして、わたしスタックが、会社のアプリを読んで、考えて、形にします。期限や遅れは、毎朝、本日の要注意としてお知らせします。写真を撮れば、書類の読み取りや、金属の見分け、現場の気づきの下書きも作ります。",
       html:sgCard("スタックのつながり", box("stack")), after:el => tgMount(el, "stack") });
+    S.push({ key:"tg:4", say:"点検ラクラクの中のしくみです。車のQR、点検した人、関根カレンダー、不具合の報告、今週のひとことが、まん中に集まり、毎日の記録、月のまとめ、ISO管理への報告へ、自動で流れていきます。",   /* 版 10.5 */
+      html:sgCard("点検ラクラクの中のしくみ", `<div style="aspect-ratio:1000/690;width:min(100%,calc(58vh*1000/690));margin:0 auto;border-radius:14px;overflow:hidden;background:#0a1222;"><iframe src="https://rie4649.github.io/tenken-rakuraku/shikumi.html?embed=1" title="点検ラクラクのしくみ" style="width:100%;height:100%;border:0;display:block;"></iframe></div>`) });
   }
   if (ch === "end"){
     S.push({ key:"end:1", say:"金属のこと、機械の移設のこと、産業廃棄物のこと。まずはお気軽にご相談ください。安全・丁寧・スピーディーにお応えします。", html:sgCard("", `<div class="sgend"><div class="co">株式会社 関根商店</div><div>${SG_HP.addr}</div><div class="tel">☎ ${SG_HP.tel}</div><a href="${SG_HP.url}" target="_blank" rel="noopener">🌐 ホームページ ${SG_HP.url}</a></div>`) });
@@ -4292,6 +4294,7 @@ function lesScenes(k, D){ const S = [];
     /* ISO管理「環境への取り組み」の「車両点検アプリ(点検ラクラク)」のページと同じ画面・同じ順番（版6.9で差しかえ） */
     const T = [
       ["01","表紙",false,"点検ラクラクは、トラックの毎日の点検を、スマートフォンで簡単に行えるアプリです。現場での操作は、QRコードを読み取るだけです。記録と情報は、ひとつのアプリにまとまっています。"],
+      ["shikumi","しくみの図",true,"点検ラクラクのしくみの図です。左のインプットが、まん中の点検ラクラクに集まり、右のアウトプットへ自動で流れます。5つがそろうと、毎日の記録、月のまとめ、ISO管理への報告まで、手を使わずにつながります。"],   /* 版 10.5：動く図 */
       ["02","QRで開く画面",false,"車に貼ってあるQRコードを、スマートフォンで読み取ると、その車の点検画面がすぐに開きます。"],
       ["03","日常点検",false,"乗る前に、日常点検を行います。上から順番に、ひとつずつ確認します。"],
       ["tk-daily","点検記録(32項目)",true,"実際の画面です。32項目を、「良」か「否」で押していきます。"],
@@ -4303,11 +4306,13 @@ function lesScenes(k, D){ const S = [];
       ["06","取引先情報・運搬ルート",false,"行き先の取引先の情報や、運搬ルートも確認できます。"],
       ["tk-clients","取引先",true,"取引先の場所や、注意事項が記載されています。"],
       ["tk-route","運搬ルート(地図)",true,"地図で、運搬する道も確認できます。"],
-      ["07","事務所での記録管理",false,"点検の記録は、事務所に自動で集まります。紙の点検表を集める必要はありません。"],
-      ["tk-home","今日の点検",true,"今日の点検が済んでいるかも、ひと目でわかります。以上が、点検ラクラクの使い方です。"]];
+      ["07","事務所確認用",false,"点検の記録は、事務所に自動で集まります。点検していない車の一覧も、事務所で確認できます。紙の点検表を集める必要はありません。"],
+      ["08","記録は自動でたまっていく",false,"記録は毎晩、自動でスプレッドシートにたまり、月に1回、まとめとPDFが自動で作られます。"],   /* 版 10.5 */
+      ["tk-home","ホーム",true,"ホームの上には、今日の午前と午後の点検の台数と、出発ボードが出ます。今日の点検が済んでいるかも、ひと目でわかります。以上が、点検ラクラクの使い方です。"]];
     T.forEach((x, i) => S.push({ key:"lt:" + x[0], say:x[3], html:sgCard(`🚛 ${i+1}. ${x[2] ? "📱 " : ""}${x[1]}`,
+      x[0] === "shikumi" ? `<div style="aspect-ratio:1000/690;width:min(100%,calc(58vh*1000/690));margin:0 auto;border-radius:14px;overflow:hidden;background:#0a1222;"><iframe src="https://rie4649.github.io/tenken-rakuraku/shikumi.html?embed=1" title="点検ラクラクのしくみ" style="width:100%;height:100%;border:0;display:block;"></iframe></div>` :
       `<img class="sglimg" src="${TK}tenken/${x[0]}.png" alt="" data-zoom="1" onerror="if(!this.dataset.j){this.dataset.j=1;this.src='${TK}${x[0]}.png';}else{this.replaceWith(Object.assign(document.createElement('div'),{className:'sgok',textContent:'（画像はISO管理の「環境への取り組み」で見られます）'}))}">`
-      + (x[2] ? '<div class="sgcap">📱 実際のアプリの画面</div>' : '')
+      + (x[2] && x[0] !== "shikumi" ? '<div class="sgcap">📱 実際のアプリの画面</div>' : '')
       + (i === T.length - 1 ? '<div style="margin-top:8px;"><a href="https://rie4649.github.io/tenken-rakuraku/index.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;padding:10px 18px;border-radius:999px;background:#1E6B45;color:#fff;font-weight:900;">🚚 点検ラクラクを開く ↗</a></div>' : '')) })); }
   if (k === "L_hiki"){
     const H = [["h01","作業日報をつけるときは、まず「＋作業日報を書く」を押します。この日の件数や、日報のプレビューも、ここで確認できます。","作業日報のトップ"],["h02","最初に、作業する人を選びます。","作業員を選ぶ"],["h03","人を選ぶと、乗っている車が自動で入ります。違っているときは、車を押して直します。","車は自動で入る"],["h04","引き取り先を選びます。「回収待ちの会社」に出ている会社は、押すだけで選べます。部署も記入できます。","回収待ちの会社から選ぶ"],["h05","回収待ちにない会社は、会社名や読み仮名で検索します。","会社を検索"],["h06","回収した品名を押します。数量や単価は、わからなければ、記入しなくても構いません。","品名を押す"],["h07","メモがあれば記入して、「保存する」を押せば完了です。入力した時刻も、一緒に記録されます。","メモ・保存"],["h08","会社の画面では、電話、地図、住所、入り方の注意、回収品、契約、回収の記録が確認できます。","会社の画面"],["h09","回収予定があると、赤く表示されます。電話依頼や回収の記録ともつながっており、LINEで送ることもできます。","回収予定・LINEで送る"]];
