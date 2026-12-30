@@ -948,7 +948,7 @@
 <body>
 <script>/* 版 9.7：ISO管理「環境への取り組み」の中に開くとき(?embed=1)は、社内案内だけを出す */ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
 <header>
-  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.4</span></h1>
+  <h1>🚚 トラック管理 <span class="ver" id="appVerTxt" title="アプリの版">版 10.5</span></h1>
   <button id="installBtn" hidden>📲 ホーム画面に追加</button>
   <div class="sub">TRUCK ・ 車両カルテと置き場の配置図</div>
   <div class="tab-bar">
@@ -3814,7 +3814,7 @@ function isoLoad(){ if (SG.iso) return SG.iso;
   const dg = (c, i) => { try { return to(db.collection(c).doc(i).get().then(d => d.exists ? d.data() : null).catch(() => null), null); } catch(e){ return Promise.resolve(null); } };
   SG.isoAt = Date.now();
   return SG.iso = Promise.all([dg("companyInfo","history"), dg("companyInfo","profile"), g("employees"), g("master_vehicles"), g("isoRoster"), g("sdgsGoals"), g("sdgsProgress"), g("dieselRecords"), g("safetyPatrols"), g("trainingRecords"), g("isoEvents"), g("eventMarks"), g("activityTypes"), Promise.resolve([]), g("compressorMachines"), g("isoPermitScopes"), g("waterTests"), g("noiseChecks"), g("freonRecords"), dg("companyInfo","orgChart"), g("isoVolumes"), g("envManuals")])
-    .then(([h, pf, emps, vs, ros, sg, sp, dr, pat, tr, ev, mk, at, ph, cm, pm, wt, nc, fr, org, vol, man]) => ({ h:(h && h.items) || [], pf:pf || {}, emps, vs, ros, sg, sp, dr, pat, tr, ev, mk, at, ph, cm, pm, wt, nc, fr, org, vol, man })); }
+    .then(([h, pf, emps, vs, ros, sg, sp, dr, pat, tr, ev, mk, at, ph, cm, pm, wt, nc, fr, org, vol, man]) => ({ h:(h && h.items) || [], pf:pf || {}, emps, vs, ros, sg, sp, dr, pat, tr, ev, mk, at, ph, cm, pm, wt, nc, fr, org, vol, man:(man || []).filter(x => !x.abolished) })); }   /* 版 10.5：廃止した手順書は出さない */
 const sgYmd = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
 const sgFy = ym => { if (!ym) return ""; const [y, m] = String(ym).slice(0,7).split("-").map(Number); return m >= 8 ? y+"-"+(y+1) : (y-1)+"-"+y; };
 const sgYear = t => { t = String(t || ""); const m = t.match(/(昭和|平成|令和)(\d+|元)年/); if (m) return { 昭和:1925, 平成:1988, 令和:2018 }[m[1]] + (m[2] === "元" ? 1 : +m[2]); const w = t.match(/(19|20)\d{2}/); return w ? +w[0] : null; };
